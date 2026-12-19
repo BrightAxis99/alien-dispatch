@@ -67,8 +67,20 @@ def nice_date(stem: str) -> str:
     return f"{day:%A}, {day:%B} {day.day}, {day.year}"
 
 
+def public_text(text: str) -> str:
+    """Drop any note alienGPT adds for Sarah after "End of transmission."."""
+    marker = "End of transmission."
+    if marker in text:
+        cut = text.index(marker) + len(marker)
+        # Keep the closing asterisk when the line is in italics.
+        if text[cut:cut + 1] == "*":
+            cut += 1
+        text = text[:cut]
+    return text
+
+
 def render(stem: str, text: str) -> str:
-    body = markdown.markdown(text, extensions=["extra", "sane_lists"])
+    body = markdown.markdown(public_text(text), extensions=["extra", "sane_lists"])
     title = "What the Humans Were Doing This Week"
     return PAGE.format(
         title=html.escape(f"{title} · {nice_date(stem)}"),
