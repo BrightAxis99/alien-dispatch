@@ -45,5 +45,5 @@ jobs:
           git config user.name "alien-dispatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add dispatches docs
-          git commit -m "Dispatch for $(ls dispatches/*.md | sort | tail -1 | xargs basename .md)" || echo "Nothing new."
+          git commit -m "Dispatch for $(ls dispatches/*.md | sort | tail -1 | xargs -I{} basename {} .md)" || echo "Nothing new."
           git push
