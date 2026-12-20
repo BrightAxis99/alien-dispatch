@@ -2,44 +2,154 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Alien Dispatch · All transmissions</title>
-<meta property="og:title" content="Alien Dispatch · All transmissions">
-<meta property="og:description" content="An ongoing inquiry into human affairs.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>What the Humans Were Doing This Week · All transmissions</title>
+<meta name="description" content="Field notes from an alien correspondent, newly arrived and very fond of the locals">
+<meta property="og:type" content="article">
+<meta property="og:title" content="What the Humans Were Doing This Week · All transmissions">
+<meta property="og:description" content="Field notes from an alien correspondent, newly arrived and very fond of the locals">
+<meta property="og:url" content="https://brightaxis99.github.io/alien-dispatch/">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23101826'/%3E%3Ccircle cx='16' cy='15' r='8' fill='%23E08FA4'/%3E%3Ccircle cx='13' cy='14' r='3' fill='%231A1026'/%3E%3Ccircle cx='19' cy='14' r='3' fill='%231A1026'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;0,700;1,500&family=Open+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
 <style>
-  :root { --ink: #1d1b26; --muted: #5d5a6b; --accent: #4b3f8f; --paper: #fbfaf7; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--paper); color: var(--ink);
-         font: 18px/1.65 Georgia, "Iowan Old Style", "Times New Roman", serif; }
-  header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding-top: 2.5rem; border-bottom: 1px solid #e3e0d8; padding-bottom: 1rem; }
-  .masthead { font: 700 0.85rem/1 system-ui, sans-serif; letter-spacing: 0.25em;
-              text-transform: uppercase; color: var(--accent); margin: 0; }
-  .dateline { font: 0.9rem/1.4 system-ui, sans-serif; color: var(--muted); margin: 0.5rem 0 0; }
-  main { padding-top: 1.5rem; padding-bottom: 2rem; }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0.5rem 0 0.25rem; }
-  h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.25rem 0 0.5rem; color: var(--accent); }
-  a { color: var(--accent); }
-  footer { border-top: 1px solid #e3e0d8; padding-top: 1rem; padding-bottom: 3rem;
-           font: 0.9rem/1.5 system-ui, sans-serif; color: var(--muted); }
-  ul.editions { list-style: none; padding: 0; }
-  ul.editions li { margin: 0.5rem 0; }
+:root{
+  --sky:#0A1018; --panel:#101826; --ink:#F1ECE0; --dim:#A9B3C0; --line:#233043;
+  --signal:#8FE3B0; --stamp:#D9A441; --grave:#D4887A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--sky); color:var(--ink);
+  font-family:'Open Sans',system-ui,sans-serif; font-weight:400; font-size:17px; line-height:1.65;
+  padding-inline:20px; padding-block:0 64px;
+  -webkit-text-size-adjust:100%;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(233,228,216,.7) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 9%, rgba(233,228,216,.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 24%, rgba(143,227,176,.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 32% 6%, rgba(233,228,216,.45) 50%, transparent 51%),
+    radial-gradient(1px 1px at 90% 30%, rgba(233,228,216,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 8% 40%, rgba(217,164,65,.35) 50%, transparent 51%),
+    radial-gradient(1px 1px at 68% 45%, rgba(233,228,216,.3) 50%, transparent 51%);
+  background-repeat:no-repeat; background-size:100% 900px;
+}
+.wrap{max-width:660px; margin:0 auto;}
+header{padding-block:52px 10px; text-align:center;}
+.portrait{margin:30px auto 4px; width:132px;}
+.portrait svg{display:block; width:100%; height:auto;}
+.portrait-cap{font-weight:600; font-size:13px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; margin:10px 0 0;}
+.stamp{display:inline-block; border:1px solid var(--stamp); color:var(--stamp); font-weight:600; font-size:13px;
+  letter-spacing:.08em; padding:6px 14px; border-radius:2px; text-transform:uppercase;}
+h1{font-family:'EB Garamond',Georgia,serif; font-weight:700; font-size:44px; line-height:1.15; margin:22px 0 8px; letter-spacing:.01em; text-wrap:balance;}
+.byline{color:var(--dim); font-style:italic; font-size:17px; line-height:1.6; margin:0;}
+.meta-row{font-weight:600; font-size:13px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; margin:26px 0 0;
+  display:flex; justify-content:center; gap:18px; flex-wrap:wrap;}
+.meta-row b{color:var(--signal); font-weight:600;}
+hr{border:0; border-top:1px solid var(--line); margin:40px 0;}
+.open{font-size:19px; line-height:1.7; font-style:italic; color:var(--ink);}
+h2{font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:23px; color:var(--signal); margin:42px 0 10px; line-height:1.3; text-wrap:balance;}
+h3{font-family:'EB Garamond',Georgia,serif; font-weight:500; font-size:20px; color:var(--ink); margin:28px 0 6px;}
+p{margin:16px 0;}
+a{color:var(--signal);}
+blockquote{margin:22px 0; padding:4px 0 4px 18px; border-left:2px solid var(--stamp); color:var(--ink); font-style:italic;}
+strong{color:var(--ink); font-weight:600;}
+.close{border:1px solid var(--line); border-radius:3px; background:var(--panel); padding:4px 22px 18px; margin:48px 0 0;}
+.close h2{color:var(--stamp);}
+.sig{font-weight:600; font-size:13px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase; margin-top:36px;}
+.closing em{font-size:17px;}
+ul.editions{list-style:none; padding:0; margin:0;}
+ul.editions li{border-bottom:1px solid var(--line);}
+ul.editions a{display:flex; gap:18px; align-items:baseline; padding:14px 2px; color:var(--ink); text-decoration:none;
+  font-family:'EB Garamond',Georgia,serif; font-size:21px;}
+ul.editions a:hover, ul.editions a:focus-visible{color:var(--signal);}
+ul.editions .num{font-family:'Open Sans',system-ui,sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--stamp); min-width:9.5em;}
+nav.pager{margin-top:44px; text-align:center; font-weight:600; font-size:13px; letter-spacing:.08em; text-transform:uppercase;}
+nav.pager a{color:var(--signal); text-decoration:none;}
+footer{margin-top:40px; border-top:1px solid var(--line); padding-top:20px; font-size:14.5px; color:var(--dim); line-height:1.65; text-align:center;}
+@media (max-width:520px){ h1{font-size:34px} .close{padding:2px 16px 14px} ul.editions a{flex-direction:column; gap:2px} }
 </style>
 </head>
 <body>
+<div class="wrap">
 <header>
-  <p class="masthead">Alien Dispatch</p>
-  <p class="dateline">All transmissions</p>
+  <span class="stamp">Intercepted transmission</span>
+  <div class="portrait">
+    <svg viewBox="0 0 132 148" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Portrait of the alien correspondent: a fluffy pink alien with two pom-pom antennae and huge round glossy eyes, waving, notebook in hand, Earth below.">
+      <defs>
+        <filter id="fluff" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="7" result="n"/>
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4"/>
+        </filter>
+        <clipPath id="frame"><circle cx="66" cy="66" r="61"/></clipPath>
+      </defs>
+      <circle cx="66" cy="66" r="62" fill="#101826" stroke="#233043" stroke-width="1.5"/>
+      <circle cx="66" cy="66" r="62" fill="none" stroke="#D9A441" stroke-width="1" stroke-dasharray="2 7" opacity="0.55"/>
+      <g clip-path="url(#frame)">
+        <circle cx="28" cy="30" r="1.3" fill="#E9E4D8" opacity="0.6"/>
+        <circle cx="104" cy="40" r="1.1" fill="#E9E4D8" opacity="0.45"/>
+        <circle cx="92" cy="20" r="1.4" fill="#8FE3B0" opacity="0.55"/>
+        <circle cx="20" cy="62" r="1.1" fill="#D9A441" opacity="0.5"/>
+        <path d="M 4 132 Q 66 108 128 132 L 128 130 L 4 130 Z" fill="#3E7D6B" opacity="0.9"/>
+        <path d="M 4 132 Q 66 108 128 132" fill="none" stroke="#8FE3B0" stroke-width="1.6" opacity="0.8"/>
+        <path d="M 56 34 C 50 26, 44 22, 38 20" fill="none" stroke="#C96F87" stroke-width="2" stroke-linecap="round"/>
+        <path d="M 76 34 C 82 26, 88 22, 94 20" fill="none" stroke="#C96F87" stroke-width="2" stroke-linecap="round"/>
+        <g filter="url(#fluff)">
+          <circle cx="36" cy="18" r="5.5" fill="#E08FA4"/>
+          <circle cx="96" cy="18" r="5.5" fill="#E08FA4"/>
+        </g>
+        <g filter="url(#fluff)">
+          <circle cx="66" cy="58" r="28" fill="#E08FA4"/>
+        </g>
+        <circle cx="54" cy="56" r="12.5" fill="#C9CFDA"/>
+        <circle cx="78" cy="56" r="12.5" fill="#C9CFDA"/>
+        <circle cx="54" cy="56" r="10" fill="#1A1026"/>
+        <circle cx="78" cy="56" r="10" fill="#1A1026"/>
+        <path d="M 48 60 A 8 8 0 0 0 60 60 A 10 10 0 0 1 48 60 Z" fill="#7FD1E0" opacity="0.5"/>
+        <path d="M 72 60 A 8 8 0 0 0 84 60 A 10 10 0 0 1 72 60 Z" fill="#B37FE0" opacity="0.5"/>
+        <circle cx="50.5" cy="51.5" r="3" fill="#FFFFFF" opacity="0.95"/>
+        <circle cx="74.5" cy="51.5" r="3" fill="#FFFFFF" opacity="0.95"/>
+        <circle cx="57.5" cy="61" r="1.4" fill="#FFFFFF" opacity="0.6"/>
+        <circle cx="81.5" cy="61" r="1.4" fill="#FFFFFF" opacity="0.6"/>
+        <path d="M 62 74 Q 66 78 70 74 Q 66 80 62 74 Z" fill="#8A4658"/>
+        <g filter="url(#fluff)">
+          <path d="M 44 118 C 46 98, 54 88, 66 88 C 78 88, 86 98, 88 118 Z" fill="#E08FA4"/>
+          <path d="M 50 100 C 40 96, 32 88, 30 78 L 38 74 C 42 84, 48 90, 56 92 Z" fill="#E08FA4"/>
+          <circle cx="33" cy="74" r="7" fill="#E08FA4"/>
+        </g>
+        <path d="M 28 68 L 26 62 M 33 67 L 33 60 M 38 69 L 40 63" stroke="#C96F87" stroke-width="2" stroke-linecap="round"/>
+        <g transform="rotate(-8 98 106)">
+          <rect x="88" y="96" width="17" height="21" rx="2" fill="#0A1018" stroke="#D9A441" stroke-width="1.5"/>
+          <line x1="92" y1="102" x2="101" y2="102" stroke="#8FE3B0" stroke-width="1.2"/>
+          <line x1="92" y1="107" x2="101" y2="107" stroke="#8FE3B0" stroke-width="1.2" opacity="0.7"/>
+          <line x1="92" y1="112" x2="98" y2="112" stroke="#8FE3B0" stroke-width="1.2" opacity="0.45"/>
+        </g>
+      </g>
+    </svg>
+    <p class="portrait-cap">Your correspondent</p>
+  </div>
+  <h1>All transmissions</h1>
+  <p class="byline">Field notes from an alien correspondent, newly arrived and very fond of the locals</p>
+  <div class="meta-row"><span>Origin <b>Low orbit, Earth</b></span></div>
 </header>
+
 <main>
-<h1>All transmissions</h1>
+<hr>
 <ul class="editions">
-<li><a href="2026-12-19.html">Saturday, December 19, 2026</a></li>
+<li><a href="2026-12-19.html"><span class="num">Transmission 013</span>Saturday, December 19, 2026</a></li>
 </ul>
+<div class="closing">
+
+</div>
 </main>
+
+<nav class="pager"><a href="index.html">Latest transmission</a></nav>
+
 <footer>
-  <p>An outsider's view of one rather extraordinary planet.</p>
-  <p><a href="archive.html">All transmissions</a></p>
+  Each week an alien correspondent reads the News Garden, a curated digest of the week's significant stories, and files this dispatch.
 </footer>
+</div>
 </body>
 </html>
