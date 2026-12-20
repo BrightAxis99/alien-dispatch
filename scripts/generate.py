@@ -72,8 +72,11 @@ def main() -> None:
     user = (
         f"{editorial}\n\n"
         "---\n\n"
-        "Here is this week's News Garden. Write this week's dispatch.\n\n"
-        f"{garden}"
+        "Here is this week's News Garden.\n\n"
+        f"{garden}\n\n"
+        "---\n\n"
+        "Write this week's dispatch now. Keep it to about 1,800 to 2,000 words "
+        "before 'End of transmission.' Cover fewer stories rather than going longer."
     )
 
     model = os.environ.get("OPENAI_MODEL") or DEFAULT_MODEL
