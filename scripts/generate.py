@@ -84,7 +84,8 @@ def main() -> None:
 
     out_dir = ROOT / (os.environ.get("OUTPUT_DIR") or "dispatches")
     out_dir.mkdir(exist_ok=True)
-    out = out_dir / f"{edition}.md"
+    suffix = f"-{os.environ['OUTPUT_SUFFIX']}" if os.environ.get("OUTPUT_SUFFIX") else ""
+    out = out_dir / f"{edition}{suffix}.md"
     out.write_text(dispatch + "\n")
     print(f"Wrote {out.relative_to(ROOT)} with {model}.")
 
