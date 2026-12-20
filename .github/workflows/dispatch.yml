@@ -10,6 +10,10 @@ on:
       garden:
         description: "Garden file to use, such as gardens/2026-12-19.md. Leave empty for the newest."
         required: false
+      test:
+        description: "Test run: save to tests/ and leave the public page alone."
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,6 +39,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           GARDEN: ${{ inputs.garden }}
+          OUTPUT_DIR: ${{ inputs.test && 'tests' || 'dispatches' }}
         run: python scripts/generate.py $GARDEN
 
       - name: Build the public pages
@@ -44,6 +49,6 @@ jobs:
         run: |
           git config user.name "alien-dispatch-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dispatches docs
-          git commit -m "Dispatch for $(ls dispatches/*.md | sort | tail -1 | xargs -I{} basename {} .md)" || echo "Nothing new."
+          git add dispatches docs tests 2>/dev/null || git add dispatches docs
+          git commit -m "Dispatch from the alienGPT copy${{ inputs.test && ' (test run)' || '' }}" || echo "Nothing new."
           git push

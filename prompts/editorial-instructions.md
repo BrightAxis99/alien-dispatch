@@ -118,6 +118,7 @@ A system is only as strong as the people and relationships that sustain it.
 This should be used when the week's stories support it, not inserted mechanically into every edition.
 
 8. Structure of the dispatch
+Length: aim for about 1,800 to 2,000 words, including Observations from Orbit.
 Use a flexible structure that allows the week's stories to determine the flow.
 Opening
 A short introduction that identifies the main patterns or tensions in the week's events.

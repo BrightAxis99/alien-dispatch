@@ -79,7 +79,9 @@ def main() -> None:
     model = os.environ.get("OPENAI_MODEL") or DEFAULT_MODEL
     dispatch = call_openai(model, system, user)
 
-    out = ROOT / "dispatches" / f"{edition}.md"
+    out_dir = ROOT / (os.environ.get("OUTPUT_DIR") or "dispatches")
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / f"{edition}.md"
     out.write_text(dispatch + "\n")
     print(f"Wrote {out.relative_to(ROOT)} with {model}.")
 
