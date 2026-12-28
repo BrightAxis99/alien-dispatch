@@ -18,7 +18,7 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API_URL = "https://api.openai.com/v1/responses"
 DEFAULT_MODEL = "chat-latest"
-TARGET_LOW = 1800
+TARGET_LOW = 1500
 TARGET_HIGH = 2000
 MAX_CUTS = 2
 
@@ -84,7 +84,7 @@ def main() -> None:
         "Here is this week's News Garden.\n\n"
         f"{garden}\n\n"
         "---\n\n"
-        "Write this week's dispatch now. Keep it to about 1,800 to 2,000 words "
+        "Write this week's dispatch now. Keep it between 1,500 and 2,000 words "
         "before 'End of transmission.' Cover fewer stories rather than going longer."
     )
 
