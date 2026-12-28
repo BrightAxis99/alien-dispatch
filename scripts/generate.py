@@ -20,7 +20,7 @@ API_URL = "https://api.openai.com/v1/responses"
 DEFAULT_MODEL = "chat-latest"
 TARGET_LOW = 1500
 TARGET_HIGH = 2000
-MAX_CUTS = 2
+MAX_CUTS = 3
 
 
 def dispatch_words(text: str) -> int:
