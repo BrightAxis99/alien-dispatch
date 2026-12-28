@@ -18,6 +18,15 @@ import urllib.request
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 API_URL = "https://api.openai.com/v1/responses"
 DEFAULT_MODEL = "chat-latest"
+TARGET_LOW = 1800
+TARGET_HIGH = 2000
+MAX_CUTS = 2
+
+
+def dispatch_words(text: str) -> int:
+    """Count the words a reader sees, up to "End of transmission."."""
+    end = text.find("End of transmission")
+    return len((text if end == -1 else text[:end]).split())
 
 
 def newest_garden() -> pathlib.Path:
@@ -81,6 +90,27 @@ def main() -> None:
 
     model = os.environ.get("OPENAI_MODEL") or DEFAULT_MODEL
     dispatch = call_openai(model, system, user)
+    print(f"First draft: {dispatch_words(dispatch)} words.")
+
+    # The copy tends to run long. It cuts its own draft, so the words stay its own.
+    for _ in range(MAX_CUTS):
+        words = dispatch_words(dispatch)
+        if words <= TARGET_HIGH:
+            break
+        cut_request = (
+            f"Here is your draft of this week's dispatch. It is {words} words long "
+            f"before 'End of transmission.'. It must be {TARGET_LOW:,} to {TARGET_HIGH:,} words.\n\n"
+            "Cut it to that length yourself. Keep your own voice and your own sentences. "
+            "Cut by removing whole stories, paragraphs and sentences that add least, "
+            "rather than rewording what stays. Keep the opening, the section headings you keep, "
+            "Observations from Orbit and the closing. Do not add anything new. "
+            "Return the complete shortened dispatch and nothing else, ending with "
+            "'End of transmission.' followed by any short note to Sarah.\n\n"
+            "---\n\n"
+            f"{dispatch}"
+        )
+        dispatch = call_openai(model, system, cut_request)
+        print(f"After cutting: {dispatch_words(dispatch)} words.")
 
     out_dir = ROOT / (os.environ.get("OUTPUT_DIR") or "dispatches")
     out_dir.mkdir(exist_ok=True)
